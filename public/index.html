@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Journey Portfolio</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0c0f;
+            --bg-secondary: #111316;
+            --bg-card: #1a1d24;
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            --text-primary: #f0f4fa;
+            --text-secondary: #94a3b8;
+            --accent-primary: #3b82f6;
+            --accent-secondary: #8b5cf6;
+            --accent-glow: #60a5fa;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --border: #2d3748;
+            --glow-color: rgba(59, 130, 246, 0.4);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-primary);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-secondary);
+        }
+
+        /* Matrix Rain Background */
+        #matrix-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.03;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 12, 15, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 0.8rem 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-logo i {
+            font-size: 1.8rem;
+            color: var(--accent-primary);
+            -webkit-text-fill-color: initial;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid var(--accent-primary);
+            border-radius: 30px;
+            color: var(--accent-primary);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .hero-badge i {
+            margin-right: 8px;
+        }
+
+        .glitch-text {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            position: relative;
+            text-shadow: 0.05em 0 0 rgba(255, 0, 0, 0.3),
+                        -0.05em -0.025em 0 rgba(0, 255, 255, 0.3);
+            animation: glitch 5s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 100% { transform: translate(0, 0); }
+            10% { transform: translate(-2px, -2px); }
+            20% { transform: translate(2px, 2px); }
+            30% { transform: translate(-2px, 2px); }
+            40% { transform: translate(2px, -2px); }
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .hero-stat-item {
+            text-align: center;
+        }
+
+        .hero-stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin-bottom: 0.2rem;
+        }
+
+        .hero-stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Sections */
+        .section {
+            padding: 100px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-subtitle {
+            color: var(--accent-primary);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 3px;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            padding: 1.8rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -15px var(--accent-primary);
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            width: 20px;
+            height: 2px;
+            background: var(--accent-primary);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            left: -20px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::before {
+            right: -20px;
+        }
+
+        .timeline-date {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid var(--accent-primary);
+            border-radius: 20px;
+            color: var(--accent-primary);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: var(--text-primary);
+        }
+
+        .timeline-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-primary);
+            box-shadow: 0 20px 30px -15px var(--accent-primary);
+        }
+
+        .card-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-type {
+            padding: 0.3rem 1rem;
+            background: rgba(59, 130, 246, 0.15);
+            border: 1px solid var(--accent-primary);
+            border-radius: 20px;
+            color: var(--accent-primary);
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .card-date {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: var(--text-primary);
+        }
+
+        .card-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1.2rem;
+            line-height: 1.6;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-tag {
+            padding: 0.2rem 0.8rem;
+            background: rgba(59, 130, 246, 0.08);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .card-tag:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        .card-footer {
+            padding: 1rem 1.5rem 1.5rem;
+            display: flex;
+            gap: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .card-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .card-link:hover {
+            color: var(--accent-primary);
+            transform: translateX(5px);
+        }
+
+        .difficulty-badge {
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 1rem;
+        }
+
+        .difficulty-beginner {
+            background: rgba(34, 197, 94, 0.1);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+
+        .difficulty-intermediate {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+            border: 1px solid var(--warning);
+        }
+
+        .difficulty-advanced {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: var(--accent-primary);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 4rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .cta-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .cta-text {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px -10px var(--accent-primary);
+        }
+
+        /* Footer */
+        .footer {
+            padding: 3rem 0;
+            border-top: 1px solid var(--border);
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-link:hover {
+            color: var(--accent-primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-copyright {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Loading Skeleton */
+        .skeleton {
+            background: linear-gradient(90deg, var(--bg-card) 25%, var(--border) 50%, var(--bg-card) 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            border-radius: 20px;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .glitch-text {
+                font-size: 2.8rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-item,
+            .timeline-item:nth-child(odd) {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .timeline-content {
+                width: calc(100% - 50px);
+                margin-left: 50px;
+            }
+            
+            .timeline-content::before {
+                left: -20px !important;
+                right: auto !important;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .cta-section {
+                padding: 2rem;
+            }
+        }
+
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        /* Featured Badge */
+        .featured-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: linear-gradient(135deg, var(--warning), #f97316);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="matrix-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-shield-halved"></i>
+                <span>CyberJourney</span>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#timeline">Timeline</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#ctfs">CTFs</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="/admin" target="_blank"><i class="fas fa-lock"></i> Admin</a></li>
+            </ul>
+            
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-terminal"></i>
+                    <span>Security Enthusiast | Ethical Hacker | Lifelong Learner</span>
+                </div>
+                
+                <h1 class="glitch-text">
+                    HACK THE<br>BOX, BUILD<br>THE FUTURE
+                </h1>
+                
+                <p class="hero-description">
+                    Documenting my journey through the fascinating world of cybersecurity. 
+                    From CTF challenges to real-world projects, follow along as I learn and grow.
+                </p>
+                
+                <div class="hero-stats" id="heroStats">
+                    <!-- Stats will be loaded here -->
+                    <div class="hero-stat-item skeleton" style="width: 100px; height: 60px;"></div>
+                    <div class="hero-stat-item skeleton" style="width: 100px; height: 60px;"></div>
+                    <div class="hero-stat-item skeleton" style="width: 100px; height: 60px;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dynamic Content Container -->
+    <div id="content"></div>
+
+    <!-- Templates -->
+    <template id="timeline-template">
+        <section id="timeline" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-subtitle">MY JOURNEY</div>
+                    <h2 class="section-title">Learning Timeline</h2>
+                </div>
+                <div class="timeline" id="timeline-container"></div>
+            </div>
+        </section>
+    </template>
+
+    <template id="projects-template">
+        <section id="projects" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-subtitle">WHAT I'VE BUILT</div>
+                    <h2 class="section-title">Projects</h2>
+                </div>
+                <div class="cards-grid" id="projects-container"></div>
+            </div>
+        </section>
+    </template>
+
+    <template id="ctfs-template">
+        <section id="ctfs" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-subtitle">CHALLENGES CONQUERED</div>
+                    <h2 class="section-title">CTF Writeups</h2>
+                </div>
+                <div class="cards-grid" id="ctfs-container"></div>
+            </div>
+        </section>
+    </template>
+
+    <template id="certifications-template">
+        <section id="certifications" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-subtitle">VERIFIED SKILLS</div>
+                    <h2 class="section-title">Certifications</h2>
+                </div>
+                <div class="cards-grid" id="certifications-container"></div>
+            </div>
+        </section>
+    </template>
+
+    <!-- Stats Overview Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-subtitle">BY THE NUMBERS</div>
+                <h2 class="section-title">Journey Stats</h2>
+            </div>
+            <div class="stats-grid" id="statsGrid"></div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section">
+        <div class="container">
+            <div class="cta-section">
+                <h2 class="cta-title">Let's Connect</h2>
+                <p class="cta-text">
+                    Follow my journey, check out my writeups, or reach out for collaborations. 
+                    Always excited to connect with fellow security enthusiasts!
+                </p>
+                <a href="#" class="cta-button">
+                    <i class="fab fa-github"></i>
+                    GitHub Profile
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-copyright">
+                    <i class="fas fa-copyright"></i> 2024 CyberJourney. All rights reserved.
+                </div>
+                <div class="footer-links">
+                    <a href="#" class="footer-link"><i class="fab fa-github"></i> GitHub</a>
+                    <a href="#" class="footer-link"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                    <a href="#" class="footer-link"><i class="fas fa-flag"></i> TryHackMe</a>
+                    <a href="#" class="footer-link"><i class="fas fa-skull"></i> HackTheBox</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Matrix Rain Effect
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        
+        resizeCanvas();
+
+        const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()";
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        const drops = new Array(Math.floor(columns)).fill(1);
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(10, 12, 15, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = '#3b82f6';
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = chars[Math.floor(Math.random() * chars.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(drawMatrix, 35);
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+        });
+
+        // API calls
+        const API_BASE = '/api';
+
+        async function loadContent() {
+            try {
+                const [entriesRes, statsRes] = await Promise.all([
+                    fetch(`${API_BASE}/entries`),
+                    fetch(`${API_BASE}/stats`)
+                ]);
+                
+                const entries = await entriesRes.json();
+                const stats = await statsRes.json();
+                
+                updateHeroStats(stats);
+                updateStatsGrid(stats);
+                
+                const categorized = {
+                    timeline: entries.filter(e => ['certification', 'achievement'].includes(e.type)).slice(0, 5),
+                    projects: entries.filter(e => e.type === 'project'),
+                    ctfs: entries.filter(e => e.type === 'ctf'),
+                    certifications: entries.filter(e => e.type === 'certification')
+                };
+                
+                renderTimeline(categorized.timeline);
+                renderProjects(categorized.projects);
+                renderCTFs(categorized.ctfs);
+                renderCertifications(categorized.certifications);
+                
+            } catch (error) {
+                console.error('Error loading content:', error);
+            }
+        }
+
+        function updateHeroStats(stats) {
+            const container = document.getElementById('heroStats');
+            container.innerHTML = `
+                <div class="hero-stat-item">
+                    <div class="hero-stat-value">${stats.total}</div>
+                    <div class="hero-stat-label">Total Entries</div>
+                </div>
+                ${stats.byType.slice(0, 2).map(s => `
+                    <div class="hero-stat-item">
+                        <div class="hero-stat-value">${s.count}</div>
+                        <div class="hero-stat-label">${s._id}s</div>
+                    </div>
+                `).join('')}
+            `;
+        }
+
+        function updateStatsGrid(stats) {
+            const container = document.getElementById('statsGrid');
+            container.innerHTML = stats.byType.map(s => `
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas ${getIconForType(s._id)}"></i>
+                    </div>
+                    <div class="stat-number">${s.count}</div>
+                    <div class="stat-label">${s._id}s</div>
+                </div>
+            `).join('');
+        }
+
+        function renderTimeline(entries) {
+            const template = document.getElementById('timeline-template');
+            const content = document.getElementById('content');
+            const clone = template.content.cloneNode(true);
+            const container = clone.getElementById('timeline-container');
+            
+            if (entries.length === 0) {
+                container.innerHTML = '<div class="empty-state"><i class="fas fa-clock"></i><p>No timeline entries yet</p></div>';
+            } else {
+                entries.sort((a, b) => new Date(b.date) - new Date(a.date));
+                
+                entries.forEach(entry => {
+                    const date = new Date(entry.date).toLocaleDateString('en-US', { 
+                        year: 'numeric', 
+                        month: 'short' 
+                    });
+                    
+                    const item = document.createElement('div');
+                    item.className = 'timeline-item';
+                    item.innerHTML = `
+                        <div class="timeline-content">
+                            <span class="timeline-date">${date}</span>
+                            <h3 class="timeline-title">${escapeHtml(entry.title)}</h3>
+                            <p class="timeline-description">${escapeHtml(entry.description)}</p>
+                            ${entry.tags ? `
+                                <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                                    ${entry.tags.slice(0, 3).map(t => `
+                                        <span class="card-tag">${escapeHtml(t)}</span>
+                                    `).join('')}
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                    container.appendChild(item);
+                });
+            }
+            
+            content.appendChild(clone);
+        }
+
+        function renderProjects(entries) {
+            const template = document.getElementById('projects-template');
+            const content = document.getElementById('content');
+            const clone = template.content.cloneNode(true);
+            const container = clone.getElementById('projects-container');
+            
+            if (entries.length === 0) {
+                container.innerHTML = '<div class="empty-state"><i class="fas fa-code"></i><p>No projects yet</p></div>';
+            } else {
+                entries.forEach(entry => {
+                    const card = createCard(entry);
+                    container.appendChild(card);
+                });
+            }
+            
+            content.appendChild(clone);
+        }
+
+        function renderCTFs(entries) {
+            const template = document.getElementById('ctfs-template');
+            const content = document.getElementById('content');
+            const clone = template.content.cloneNode(true);
+            const container = clone.getElementById('ctfs-container');
+            
+            if (entries.length === 0) {
+                container.innerHTML = '<div class="empty-state"><i class="fas fa-flag"></i><p>No CTF challenges yet</p></div>';
+            } else {
+                entries.forEach(entry => {
+                    const card = createCard(entry);
+                    container.appendChild(card);
+                });
+            }
+            
+            content.appendChild(clone);
+        }
+
+        function renderCertifications(entries) {
+            const template = document.getElementById('certifications-template');
+            const content = document.getElementById('content');
+            const clone = template.content.cloneNode(true);
+            const container = clone.getElementById('certifications-container');
+            
+            if (entries.length === 0) {
+                container.innerHTML = '<div class="empty-state"><i class="fas fa-certificate"></i><p>No certifications yet</p></div>';
+            } else {
+                entries.forEach(entry => {
+                    const card = createCard(entry);
+                    container.appendChild(card);
+                });
+            }
+            
+            content.appendChild(clone);
+        }
+
+        function createCard(entry) {
+            const card = document.createElement('div');
+            card.className = 'card';
+            
+            const date = new Date(entry.date).toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric' 
+            });
+            
+            let difficultyClass = '';
+            if (entry.difficulty) {
+                difficultyClass = `difficulty-${entry.difficulty}`;
+            }
+            
+            card.innerHTML = `
+                ${entry.featured ? '<div class="featured-badge"><i class="fas fa-star"></i> Featured</div>' : ''}
+                <div class="card-header">
+                    <span class="card-type">${entry.type}</span>
+                    <span class="card-date"><i class="far fa-calendar"></i> ${date}</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">${escapeHtml(entry.title)}</h3>
+                    <p class="card-description">${escapeHtml(entry.description)}</p>
+                    ${entry.tags ? `
+                        <div class="card-tags">
+                            ${entry.tags.map(t => `<span class="card-tag">${escapeHtml(t)}</span>`).join('')}
+                        </div>
+                    ` : ''}
+                    ${entry.difficulty ? `
+                        <span class="difficulty-badge ${difficultyClass}">
+                            <i class="fas fa-signal"></i> ${entry.difficulty}
+                        </span>
+                    ` : ''}
+                </div>
+                <div class="card-footer">
+                    ${entry.githubUrl ? `<a href="${entry.githubUrl}" class="card-link" target="_blank"><i class="fab fa-github"></i> Code</a>` : ''}
+                    ${entry.writeupUrl ? `<a href="${entry.writeupUrl}" class="card-link" target="_blank"><i class="fas fa-file-alt"></i> Writeup</a>` : ''}
+                    ${entry.demoUrl ? `<a href="${entry.demoUrl}" class="card-link" target="_blank"><i class="fas fa-external-link-alt"></i>
